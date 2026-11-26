@@ -1,0 +1,16 @@
+[package]
+name = "cycles"
+version = "0.2.0"
+edition.workspace = true
+publish.workspace = true
+description = "Cycles, Blender's path tracer, embedded through a small C++ shim."
+links = "spumcake_cycles"
+
+[build-dependencies]
+cc = "1.2"
+serde_json = "1"
+
+[dev-dependencies]
+gltf = { version = "1.4", default-features = false, features = ["import", "names", "extras", "utils", "KHR_materials_emissive_strength"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+serde_json = "1"

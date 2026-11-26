@@ -1,0 +1,26 @@
+[package]
+name = "spumcake"
+version = "0.2.0"
+edition.workspace = true
+publish.workspace = true
+description = "Spumcake for Desktop: an AI-native video authoring tool that realizes a film one scene at a time."
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "spumcake"
+path = "src/main.rs"
+
+[dependencies]
+bevy = { version = "0.20.1", default-features = false, features = ["3d"] }
+bevy_egui = { version = "0.43.1", default-features = false, features = ["render"] }
+gltf = { version = "1.4", default-features = false, features = ["import", "names", "extras", "utils", "KHR_materials_emissive_strength"] }
+iconflow = { version = "=2.1.0", default-features = false, features = ["pack-iconoir"] }
+libc = "0.2"
+rfd = "=0.16.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+egui_kittest = "0.36"

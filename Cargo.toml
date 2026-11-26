@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = ["cycles", "spumcake"]
+# The renderer proof's two window programs build on their own, so their egui versions never meet.
+exclude = ["proofs"]
+
+[workspace.package]
+edition = "2024"
+publish = false
+
+# Bevy and egui are slow unoptimised, so dependencies are always optimised; the workspace's own code builds
+# quickly and keeps its debug checks.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
